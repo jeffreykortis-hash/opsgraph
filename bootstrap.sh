@@ -58,14 +58,7 @@ fi
 
 if [[ "$SKIP_SCAN" == false ]]; then
   say "Scanning for literal secrets"
-  # Patterns for the providers this repo actually talks to, plus generic
-  # high-entropy key shapes. Not exhaustive; a human should still look.
-  PATTERNS='sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}'
-  HITS="$(grep -rInE "$PATTERNS" \
-      --exclude-dir=.git --exclude-dir=graph --exclude-dir=staging \
-      --exclude-dir=node_modules . 2>/dev/null || true)"
-  if [[ -n "$HITS" ]]; then
-    echo "$HITS" >&2
+  if ! ./scripts/secret_scan.sh; then
     die "possible literal secret(s) found above. Remove them (use \${ENV_VAR} references, see .factory/settings.json) or pass --skip-secret-scan if these are false positives you've verified."
   fi
   say "  clean"

@@ -1,3 +1,6 @@
-graph/
-staging/
-briefs/
+graph/*
+!graph/.gitkeep
+staging/*
+!staging/.gitkeep
+briefs/*
+!briefs/.gitkeep

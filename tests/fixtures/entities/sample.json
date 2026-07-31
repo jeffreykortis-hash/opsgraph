@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "account:acme-corp",
+      "type": "account",
+      "aliases": ["Acme", "ACME"],
+      "stub": false,
+      "created": "2026-01-01"
+    },
+    {
+      "id": "account:globex",
+      "type": "account",
+      "aliases": ["Globex", "Globex Corporation"],
+      "stub": false,
+      "created": "2026-01-01"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Read-only by design, per docs/SPEC.md's "humans gate writes" principle:
+# this workflow never commits, pushes, or opens a PR. It only reports.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest jsonschema
+
+      - name: Run test suite
+        run: pytest tests/ -v
+
+      - name: Project the graph (strict)
+        run: python3 scripts/project_graph.py --strict
+
+      - name: Secret scan
+        run: ./scripts/secret_scan.sh

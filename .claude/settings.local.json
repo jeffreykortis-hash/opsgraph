@@ -11,7 +11,28 @@
       "Bash(python3 scripts/project_graph.py --strict)",
       "Bash(echo \"EXIT CODE: $?\")",
       "Bash(./bootstrap.sh --push opsgraph)",
-      "Bash(chmod +x bootstrap.sh)"
+      "Bash(chmod +x bootstrap.sh)",
+      "Bash(gh repo *)",
+      "Bash(python3 -c \"import jsonschema\")",
+      "Bash(python3 -m pip install jsonschema)",
+      "Bash(python3 -c \"import json; json.load\\(open\\('schema/entities.json'\\)\\)\")",
+      "Bash(python3 -c \"import json; d = json.load\\(open\\('.opsgraph/watermarks.json'\\)\\); assert all\\(v is None for v in d.values\\(\\)\\)\")",
+      "Bash(git add *)",
+      "Bash(python3 scripts/project_graph.py --root tests/fixtures/clean --out /tmp/clean_graph_check --no-db --strict)",
+      "Bash(echo \"exit: $?\")",
+      "Read(//tmp/clean_graph_check/**)",
+      "Bash(python3 scripts/project_graph.py --root tests/fixtures/broken --out /tmp/broken_graph_check --no-db --strict)",
+      "Bash(python3 -c \"import pytest; print\\(pytest.__version__\\)\")",
+      "Bash(python3 -m pip install pytest)",
+      "Bash(cd *)",
+      "Bash(rm -rf /private/tmp/claude-502/-Users-jeffrey-kortis-Downloads-opsgraph/5f382a1b-21b9-47c1-9c97-883e5334fe85/scratchpad/d6_check)",
+      "Bash(mkdir -p /private/tmp/claude-502/-Users-jeffrey-kortis-Downloads-opsgraph/5f382a1b-21b9-47c1-9c97-883e5334fe85/scratchpad/d6_check)",
+      "Bash(cp -r /Users/jeffrey.kortis/Downloads/opsgraph/tests/fixtures/clean /private/tmp/claude-502/-Users-jeffrey-kortis-Downloads-opsgraph/5f382a1b-21b9-47c1-9c97-883e5334fe85/scratchpad/d6_check/clean)",
+      "Bash(mkdir -p /private/tmp/claude-502/-Users-jeffrey-kortis-Downloads-opsgraph/5f382a1b-21b9-47c1-9c97-883e5334fe85/scratchpad/d6_check/clean/wiki/products /private/tmp/claude-502/-Users-jeffrey-kortis-Downloads-opsgraph/5f382a1b-21b9-47c1-9c97-883e5334fe85/scratchpad/d6_check/clean/raw)",
+      "Bash(cat)",
+      "Bash(chmod +x *)",
+      "Bash(./scripts/secret_scan.sh)",
+      "Bash(python3 -m pytest tests/ -v)"
     ]
   }
 }

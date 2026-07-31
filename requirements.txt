@@ -3,3 +3,4 @@
 # than none. Avoid any release younger than a few days.
 pyyaml>=6.0,<7
 kuzu>=0.7,<1.0        # optional: project_graph.py writes JSONL without it
+jsonschema>=4.0,<5    # validates schema/entities.json against entities.schema.json

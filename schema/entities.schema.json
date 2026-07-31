@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "opsgraph/schema/entities.schema.json",
+  "title": "Entity registry",
+  "description": "schema/entities.json — canonical entity registry read and updated by the resolver.",
+  "type": "object",
+  "required": ["version", "entities"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entities": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entity" }
+    }
+  },
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "required": ["id", "type", "created"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z_]+:[a-z0-9._-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["account", "person", "org", "product", "concept", "playbook", "opp", "synth"]
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "stub": {
+          "type": "boolean",
+          "default": false
+        },
+        "created": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}
