@@ -1,0 +1,30 @@
+{
+  "//": "opsgraph BYOK config. Copy the customModels entries into ~/.factory/settings.json.",
+  "//_keys": "apiKey supports ${ENV_VAR} references. Never commit a literal key.",
+  "//_endpoint": "Anthropic-compatible surface (/anthropic) is the documented path for third-party clients and needs no User-Agent allowlist. Developer API console: platform.moonshot.ai (requires a minimum top-up before keys work). This is NOT the same account as the Kimi Coding Plan at api.kimi.com.",
+  "//_refs": "Droid derives the 'custom:' reference string used in droid frontmatter and --worker-model. After restarting the CLI, run /model and confirm the exact strings, then reconcile .factory/droids/*.md if they differ from 'custom:kimi-k3' and 'custom:kimi-k3-fast'.",
+  "//_maxInput": "maxInputTokens is undocumented in the BYOK schema. Do not assume Droid infers K3's 1M window. Manage input size in the extractor prompt and set compaction around 300K (SPEC 6.4).",
+
+  "customModels": [
+    {
+      "model": "kimi-k3",
+      "displayName": "kimi-k3",
+      "baseUrl": "https://api.moonshot.ai/anthropic",
+      "apiKey": "${MOONSHOT_API_KEY}",
+      "provider": "anthropic",
+      "maxOutputTokens": 32768
+    },
+    {
+      "model": "kimi-k3",
+      "displayName": "kimi-k3-fast",
+      "baseUrl": "https://api.moonshot.ai/anthropic",
+      "apiKey": "${MOONSHOT_API_KEY}",
+      "provider": "anthropic",
+      "maxOutputTokens": 8192
+    }
+  ],
+
+  "reasoningEffort": "high",
+  "cloudSessionSync": true,
+  "diffMode": "github"
+}

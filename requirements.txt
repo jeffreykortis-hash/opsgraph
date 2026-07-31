@@ -1,0 +1,5 @@
+# Pin exact versions before this goes to anyone else. Floors only here, because
+# the right pin is whatever you verified locally, and an unverified pin is worse
+# than none. Avoid any release younger than a few days.
+pyyaml>=6.0,<7
+kuzu>=0.7,<1.0        # optional: project_graph.py writes JSONL without it

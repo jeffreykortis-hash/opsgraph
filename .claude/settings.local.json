@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import yaml; print\\('pyyaml OK', yaml.__version__\\)\")",
+      "Bash(python3 -c \"import kuzu; print\\('kuzu OK', kuzu.__version__\\)\")",
+      "Bash(python3 -m pip install -r requirements.txt --break-system-packages)",
+      "Bash(python3 -m pip --version)",
+      "Bash(python3 -m pip install -r requirements.txt)",
+      "Bash(curl -s https://pypi.org/pypi/kuzu/json)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 scripts/project_graph.py --strict)",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(./bootstrap.sh --push opsgraph)",
+      "Bash(chmod +x bootstrap.sh)"
+    ]
+  }
+}
